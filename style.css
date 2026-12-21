@@ -1,0 +1,174 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    word-break: keep-all;
+}
+
+/* ===== 색상 (A안): 배경 크림 / 글자 검정 / 포인트 빨강 ===== */
+/* 배경 #F7F5ED  글자 #171717  포인트 #FF6347 */
+
+/* ===== 넓은 화면 (1201px 이상): 흩어진 포스터 ===== */
+/* px로 쓰던 크기와 간격을 전부 vw로 바꿈 → 창을 늘리고 줄일 때 같이 움직임 */
+
+body {
+    background-color: #F7F5ED;
+    color: #171717;
+    padding: 2.9vw;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    font-size: 5vw;
+    font-weight: bold;
+    color: #FF6347;
+    letter-spacing: -0.2vw;
+    transform: rotate(-3deg);
+}
+
+section {
+    margin-top: 4.3vw;
+}
+
+section p {
+    font-size: 0.93vw;
+    margin-bottom: 0.7vw;
+}
+
+section p:first-child {
+    color: #FF6347;
+    letter-spacing: 0.2vw;
+    font-weight: bold;
+}
+
+section p:nth-child(2) {
+    color: #171717;
+}
+
+ol {
+    margin-top: 4.3vw;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1.4vw 2.5vw;
+    padding: 2.1vw 0.7vw;
+}
+
+li {
+    font-size: 1vw;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+li:nth-child(3n) {
+    font-size: 1.3vw;
+    transform: translateY(5vw) rotate(4deg);
+}
+
+li:nth-child(4n) {
+    transform: translateY(12vw) rotate(-5deg);
+}
+
+li:nth-child(5n) {
+    color: #FF6347;
+    transform: translateY(-3vw);
+}
+
+li:nth-child(7n) {
+    transform: translateY(18vw) rotate(7deg);
+}
+
+li:nth-child(9n) {
+    font-size: 1.15vw;
+    letter-spacing: 0.1vw;
+}
+
+li:nth-child(11n) {
+    transform: translateY(-5vw) rotate(-8deg);
+}
+
+li:hover {
+    scale: 1.3;
+    color: #FF6347;
+}
+
+/* ===== 중간 화면 (901px ~ 1200px): 덜 흩어지고 글자는 더 크게 ===== */
+@media screen and (min-width: 901px) and (max-width: 1200px) {
+    h1 {
+        font-size: 7vw;
+    }
+
+    section p {
+        font-size: 1.4vw;
+    }
+
+    li {
+        font-size: 1.6vw;
+    }
+
+    li:nth-child(3n) {
+        font-size: 2vw;
+        transform: translateY(2.5vw) rotate(2deg);
+    }
+
+    li:nth-child(4n) {
+        transform: translateY(6vw) rotate(-3deg);
+    }
+
+    li:nth-child(5n) {
+        transform: translateY(-1.5vw);
+    }
+
+    li:nth-child(7n) {
+        transform: translateY(9vw) rotate(4deg);
+    }
+
+    li:nth-child(9n) {
+        font-size: 1.8vw;
+    }
+
+    li:nth-child(11n) {
+        transform: translateY(-2.5vw) rotate(-4deg);
+    }
+}
+
+/* ===== 좁은 화면 (900px 이하): 흩어짐이 사라지고 한 줄씩 정돈 ===== */
+@media screen and (max-width: 900px) {
+    body {
+        padding: 5vw;
+    }
+
+    h1 {
+        font-size: 12vw;
+        letter-spacing: -0.5vw;
+    }
+
+    section {
+        margin-top: 8vw;
+    }
+
+    section p {
+        font-size: 3.2vw;
+        margin-bottom: 2vw;
+    }
+
+    section p:first-child {
+        letter-spacing: 0.6vw;
+    }
+
+    ol {
+        margin-top: 8vw;
+        flex-direction: column;
+        gap: 3vw;
+        padding: 4vw 0 4vw 5vw;
+    }
+
+    li:nth-child(n) {
+        font-size: 3.6vw;
+        letter-spacing: 0;
+        transform: none;
+    }
+}
